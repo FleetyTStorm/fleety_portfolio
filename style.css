@@ -1,0 +1,392 @@
+:root{
+    --washi:#f6f1e7;
+    --washi-dark:#ece4d3;
+    --ink:#191512;
+    --vermilion:#b91c1c;
+    --vermilion-deep:#8f1414;
+    --gold:#a97e2f;
+    --line:rgba(25,21,18,.14);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    background:var(--washi);
+}
+
+/* Fixed background image */
+html::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:url('visuals/bg.gif') center center / cover no-repeat;
+    transform:translateZ(0);
+    will-change:transform;
+}
+
+body{
+    font-family:'Noto Serif JP','Shippori Mincho',Georgia,serif;
+    color:var(--ink);
+    overflow-x:hidden;
+}
+
+/* Backdrop overlay and dots */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background:
+        linear-gradient(rgba(246,241,231,.42),rgba(246,241,231,.42)),
+        radial-gradient(rgba(25,21,18,.025) 1px,transparent 1px) 0 0 / 22px 22px;
+}
+
+/* Background canvas */
+#lienzo{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+    display:block;
+}
+
+/* Main page container */
+#page{
+    position:relative;
+    z-index:1;
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+}
+
+.hero{
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    padding:40px 0 60px;
+    border-bottom:2px solid var(--ink);
+}
+
+.hero .overline{
+    font-size:12px;
+    letter-spacing:.5em;
+    text-transform:uppercase;
+    color:var(--vermilion);
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:28px;
+}
+
+.hero .overline::before{
+    content:"";
+    width:48px;
+    height:1px;
+    background:var(--vermilion);
+}
+
+.hero h1{
+    font-family:'Shippori Mincho',serif;
+    font-weight:800;
+    font-size:clamp(44px,8vw,96px);
+    line-height:1.05;
+    letter-spacing:.02em;
+}
+
+.hero h1 .accent{
+    color:var(--vermilion);
+}
+
+.hero .subtitle{
+    margin-top:26px;
+    font-size:clamp(15px,2vw,19px);
+    max-width:560px;
+    line-height:1.9;
+    color:rgba(25,21,18,.75);
+    font-weight:300;
+}
+
+section{
+    padding:36px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+    margin-bottom:14px;
+}
+
+.sec-num{
+    font-family:'Shippori Mincho',serif;
+    font-weight:800;
+    font-size:15px;
+    color:var(--vermilion);
+    border:1.5px solid var(--vermilion);
+    padding:2px 10px;
+    letter-spacing:.1em;
+}
+
+h2.sec-title{
+    font-family:'Shippori Mincho',serif;
+    font-weight:800;
+    font-size:clamp(26px,4vw,40px);
+    letter-spacing:.04em;
+}
+
+h3.block-title{
+    font-family:'Shippori Mincho',serif;
+    font-size:22px;
+    margin:34px 0 10px;
+    letter-spacing:.06em;
+}
+
+h3.block-title::before{
+    content:"▍";
+    color:var(--vermilion);
+    margin-right:10px;
+    font-size:16px;
+}
+
+p.body-text{
+    font-size:16px;
+    line-height:2;
+    color:rgba(25,21,18,.82);
+    font-weight:300;
+    max-width:760px;
+    white-space:pre-line;
+}
+
+.tags-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:8px;
+}
+
+.tag{
+    font-size:13px;
+    letter-spacing:.12em;
+    padding:4px 16px;
+    border:1px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    transition:.25s;
+    position:relative;
+}
+
+.tag::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:var(--vermilion);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:.25s;
+    z-index:-1;
+}
+
+.tag:hover{
+    color:#fff;
+    border-color:var(--vermilion);
+}
+
+.tag:hover::after{
+    transform:scaleX(1);
+}
+
+.tag.alt{
+    border-color:var(--vermilion);
+    color:var(--vermilion);
+}
+
+img.port-img,video.port-video{
+    max-width:100%;
+    display:block;
+    margin:0 auto;
+    border:1px solid var(--ink);
+    box-shadow:6px 6px 0 rgba(185,28,28,.85);
+}
+
+video.port-video{
+    width:100%;
+    max-height:540px;
+    background:#111;
+}
+
+/* Responsive 16:9 wrapper */
+.video-embed{
+    position:relative;
+    width:100%;
+    padding-top:56.25%;
+    border:1px solid var(--ink);
+    box-shadow:6px 6px 0 rgba(185,28,28,.85);
+    background:#111;
+}
+
+.video-embed iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+.img-wrap{
+    text-align:center;
+}
+
+.img-wrap .caption{
+    margin-top:12px;
+    font-size:13px;
+    letter-spacing:.2em;
+    color:rgba(25,21,18,.55);
+}
+
+.project-card{
+    border:1px solid var(--ink);
+    background:#fffdf8;
+    padding:0;
+    margin:26px 0;
+    display:grid;
+    grid-template-columns:280px 1fr;
+    transition:.25s;
+    position:relative;
+}
+
+.project-card:hover{
+    box-shadow:8px 8px 0 rgba(25,21,18,.15);
+    transform:translate(-2px,-2px);
+}
+
+.project-card .p-img{
+    border-right:1px solid var(--ink);
+    min-height:180px;
+    background:var(--washi-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.project-card .p-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.project-card .p-img .placeholder{
+    font-size:40px;
+    color:rgba(25,21,18,.2);
+}
+
+.project-card .p-body{
+    padding:12px 28px;
+}
+
+.project-card h4{
+    font-family:'Shippori Mincho',serif;
+    font-size:22px;
+    letter-spacing:.04em;
+}
+
+.project-card .p-desc{
+    margin-top:10px;
+    font-size:14.5px;
+    line-height:1.9;
+    color:rgba(25,21,18,.75);
+    font-weight:300;
+    white-space:pre-line;
+}
+
+.project-card .p-tags{
+    margin-top:14px;
+}
+
+.project-card .p-link{
+    display:inline-block;
+    margin-top:16px;
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--vermilion);
+    text-decoration:none;
+    border-bottom:1px solid var(--vermilion);
+    padding-bottom:2px;
+}
+
+.project-card .p-link:hover{
+    background:var(--vermilion);
+    color:#fff;
+}
+
+.links-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:10px;
+}
+
+.link-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    color:var(--ink);
+    font-size:14px;
+    letter-spacing:.15em;
+    border:1px solid var(--ink);
+    padding:5px 20px;
+    background:#fffdf8;
+    transition:.2s;
+}
+
+.link-chip:hover{
+    background:var(--ink);
+    color:var(--washi);
+}
+
+footer{
+    padding:30px 0 80px;
+    text-align:center;
+    position:relative;
+}
+
+footer .f-name{
+    font-family:'Shippori Mincho',serif;
+    font-weight:800;
+    font-size:20px;
+    letter-spacing:.1em;
+}
+
+footer .f-sub{
+    margin-top:8px;
+    font-size:12px;
+    letter-spacing:.35em;
+    color:rgba(25,21,18,.5);
+}
+
+@media(max-width:760px){
+  .project-card{
+    grid-template-columns:1fr;
+  }
+
+  .project-card .p-img{
+    border-right:none;
+    border-bottom:1px solid var(--ink);
+    min-height:140px;
+  }
+}
